@@ -47,14 +47,19 @@
         .navbar {
             position: fixed; top: 0; left: 0; width: 100%; height: 60px;
             background: var(--nav-bg); backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 100;
+            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 16px; z-index: 100;
             transition: background 0.3s, border-color 0.3s;
         }
         .nav-right { display: flex; gap: 15px; }
         .nav-icon { background: none; border: none; font-size: 22px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
         .nav-icon:hover { color: var(--primary); }
 
-        /* TOMBOL LAYER SWITCHER DI NAVBAR */
+        /* TOMBOL LAYER SWITCHER & KUNCI DI NAVBAR */
+        .layer-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
         .layer-switcher {
             display: flex;
             background: var(--input-bg);
@@ -62,9 +67,13 @@
             border-radius: 10px;
             padding: 3px;
             gap: 4px;
+            transition: opacity 0.2s;
+        }
+        .layer-switcher.locked {
+            opacity: 0.75;
         }
         .layer-btn {
-            padding: 6px 14px;
+            padding: 6px 12px;
             border: none;
             border-radius: 7px;
             font-size: 0.8em;
@@ -73,11 +82,44 @@
             background: transparent;
             color: var(--text-gray);
             transition: all 0.2s;
+            max-width: 100px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .layer-switcher.locked .layer-btn {
+            cursor: not-allowed;
         }
         .layer-btn.active {
             background: var(--primary);
             color: #ffffff;
             box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+        }
+        .btn-nav-mini {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text-gray);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .btn-nav-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-nav-mini.locked {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+        .btn-edit-layer {
+            display: none;
         }
 
         /* CONTAINER */
@@ -229,9 +271,17 @@
     <nav class="navbar">
         <button class="nav-icon" id="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
         
-        <div class="layer-switcher">
-            <button class="layer-btn active" id="btn-layer-A" onclick="switchLayer('A')">Layer A</button>
-            <button class="layer-btn" id="btn-layer-B" onclick="switchLayer('B')">Layer B</button>
+        <div class="layer-wrapper">
+            <div class="layer-switcher" id="layer-switcher-box">
+                <button class="layer-btn active" id="btn-layer-A" onclick="switchLayer('A')">Layer A</button>
+                <button class="layer-btn" id="btn-layer-B" onclick="switchLayer('B')">Layer B</button>
+            </div>
+            <button class="btn-nav-mini" id="btn-lock-layer" title="Kunci Layer" onclick="toggleLayerLock()">
+                <i class="fa-solid fa-lock-open"></i>
+            </button>
+            <button class="btn-nav-mini btn-edit-layer" id="btn-edit-layer-trigger" title="Edit Nama Layer" onclick="openModal('modal-layer-form')">
+                <i class="fa-solid fa-pen"></i>
+            </button>
         </div>
 
         <div class="nav-right">
@@ -265,6 +315,24 @@
             <div class="form-group"><input type="password" id="log-pass" class="form-input"></div>
             <label class="check-wrap"><input type="checkbox" id="log-remember" checked> Ingat kredensial saya</label>
             <button class="btn-submit" onclick="login()">Log In</button>
+        </div>
+    </div>
+
+    <div id="modal-layer-form" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Edit Nama Layer</div>
+                <button class="nav-icon" onclick="closeModal('modal-layer-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="form-group">
+                <label>Nama Layer 1 (Kiri)</label>
+                <input type="text" id="edit-layer-A" class="form-input" placeholder="Contoh: Pemilik A">
+            </div>
+            <div class="form-group">
+                <label>Nama Layer 2 (Kanan)</label>
+                <input type="text" id="edit-layer-B" class="form-input" placeholder="Contoh: Pemilik B">
+            </div>
+            <button class="btn-submit" onclick="saveLayerNames()">Simpan Nama Layer</button>
         </div>
     </div>
 
@@ -328,10 +396,12 @@
         window.addEventListener('DOMContentLoaded', () => { setThemeIcon(savedTheme); });
 
         // ==========================================
-        // STATE & LAYER MANAGEMENT
+        // STATE, LAYER & LOCK MANAGEMENT
         // ==========================================
         let currentLayer = localStorage.getItem('activeLayer') || 'A';
         if (!CONFIG.LAYERS[currentLayer]) currentLayer = 'A';
+
+        let isLayerLocked = localStorage.getItem('isLayerLocked') === 'true';
 
         let activeShopeeRef = null;
         let dbShopee = {};
@@ -344,7 +414,39 @@
             return CONFIG.LAYERS[currentLayer].folder;
         }
 
-        function switchLayer(layerKey) {
+        function updateLayerLockUI() {
+            const lockBtn = document.getElementById('btn-lock-layer');
+            const switcherBox = document.getElementById('layer-switcher-box');
+            if (!lockBtn || !switcherBox) return;
+
+            if (isLayerLocked) {
+                lockBtn.classList.add('locked');
+                lockBtn.innerHTML = '<i class="fa-solid fa-lock"></i>';
+                lockBtn.title = "Layer Terkunci (Klik untuk membuka)";
+                switcherBox.classList.add('locked');
+            } else {
+                lockBtn.classList.remove('locked');
+                lockBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+                lockBtn.title = "Kunci Layer";
+                switcherBox.classList.remove('locked');
+            }
+        }
+
+        function toggleLayerLock() {
+            isLayerLocked = !isLayerLocked;
+            localStorage.setItem('isLayerLocked', isLayerLocked);
+            updateLayerLockUI();
+        }
+
+        function updateLayerLabelsUI() {
+            const btnA = document.getElementById('btn-layer-A');
+            const btnB = document.getElementById('btn-layer-B');
+            if (btnA) btnA.textContent = CONFIG.LAYERS.A.label;
+            if (btnB) btnB.textContent = CONFIG.LAYERS.B.label;
+        }
+
+        function switchLayer(layerKey, force = false) {
+            if (!force && isLayerLocked) return;
             if (!CONFIG.LAYERS[layerKey]) return;
             currentLayer = layerKey;
             localStorage.setItem('activeLayer', layerKey);
@@ -368,6 +470,20 @@
             });
         }
 
+        function saveLayerNames() {
+            const nameA = document.getElementById('edit-layer-A').value.trim() || "Layer A";
+            const nameB = document.getElementById('edit-layer-B').value.trim() || "Layer B";
+
+            db.ref('layer_names').set({
+                A: nameA,
+                B: nameB
+            }).then(() => {
+                closeModal('modal-layer-form');
+            }).catch(err => {
+                customAlert("Gagal", "Gagal menyimpan nama layer.", "danger");
+            });
+        }
+
         function toTitleCase(str) {
             if (!str) return "";
             return str.toLowerCase().replace(/(?:^|\s|-)\w/g, match => match.toUpperCase());
@@ -382,11 +498,25 @@
             document.getElementById('btn-login-trigger').style.display = isAdmin ? 'none' : 'block';
             document.getElementById('btn-logout-trigger').style.display = isAdmin ? 'block' : 'none';
             document.getElementById('fab').style.display = isAdmin ? 'flex' : 'none';
+            document.getElementById('btn-edit-layer-trigger').style.display = isAdmin ? 'flex' : 'none';
             renderCards(); 
         });
 
-        // Inisialisasi layer pertama kali saat halaman dimuat
-        switchLayer(currentLayer);
+        // Sinkronisasi nama kustom Layer A dan B dari Firebase
+        db.ref('layer_names').on('value', snap => {
+            const val = snap.val();
+            if (val) {
+                if (val.A) CONFIG.LAYERS.A.label = val.A;
+                if (val.B) CONFIG.LAYERS.B.label = val.B;
+            }
+            updateLayerLabelsUI();
+            renderCards();
+        });
+
+        // Inisialisasi layer & status kunci saat halaman dimuat
+        updateLayerLabelsUI();
+        updateLayerLockUI();
+        switchLayer(currentLayer, true);
 
         // Riwayat Nama (Bersama agar tidak dobel antar pemilik)
         const TWELVE_HOURS = 12 * 60 * 60 * 1000;
@@ -669,6 +799,10 @@
                 const data = dbShopee['ID_RANDOM_LOCKED'] || {};
                 document.getElementById('random-name').value = data.title || '';
                 document.getElementById('random-url').value = data.url || '';
+            }
+            if(id === 'modal-layer-form') {
+                document.getElementById('edit-layer-A').value = CONFIG.LAYERS.A.label;
+                document.getElementById('edit-layer-B').value = CONFIG.LAYERS.B.label;
             }
         }
         

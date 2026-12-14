@@ -41,137 +41,101 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
-        body { background: var(--bg); color: var(--text-dark); padding-top: 75px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
+        body { background: var(--bg); color: var(--text-dark); padding-top: 80px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
 
         /* NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 56px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
             background: var(--nav-bg); backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 18px; z-index: 100;
+            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 100;
             transition: background 0.3s, border-color 0.3s;
         }
         .nav-right { display: flex; gap: 15px; }
-        .nav-icon { background: none; border: none; font-size: 20px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
+        .nav-icon { background: none; border: none; font-size: 22px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
         .nav-icon:hover { color: var(--primary); }
 
+        /* TOMBOL LAYER SWITCHER DI NAVBAR */
+        .layer-switcher {
+            display: flex;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 4px;
+        }
+        .layer-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 0.8em;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-gray);
+            transition: all 0.2s;
+        }
+        .layer-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+        }
+
         /* CONTAINER */
-        .container { width: 100%; max-width: 540px; padding: 0 12px; }
+        .container { width: 100%; max-width: 500px; padding: 0 15px; }
 
         /* GENERATOR BAR (VERTIKAL) */
-        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
-        .generator-bar { display: flex; flex-direction: column; gap: 10px; }
+        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
+        .generator-bar { display: flex; flex-direction: column; gap: 12px; }
         
         .gen-input { 
-            width: 100%; height: 46px; border: 2px solid var(--border); border-radius: 10px; padding: 0 14px; 
-            font-size: 0.88em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
+            width: 100%; height: 50px; border: 2px solid var(--border); border-radius: 10px; padding: 0 15px; 
+            font-size: 0.9em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
         }
         .gen-input:focus { border-color: var(--primary); }
         
         .gen-btn { 
-            width: 100%; height: 46px; background: var(--primary); color: white; border: none; border-radius: 10px;
-            font-size: 1em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
+            width: 100%; height: 50px; background: var(--primary); color: white; border: none; border-radius: 10px;
+            font-size: 1.05em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
         }
         .gen-btn:hover { background: var(--primary-hover); }
 
-        /* CARD LIST - 2 BAGIAN (2 KOLOM SEJAJAR) */
-        .card-list { 
-            display: grid; 
-            grid-template-columns: repeat(2, minmax(0, 1fr)); 
-            gap: 10px; 
-        }
-
+        /* CARD LIST */
+        .card-list { display: flex; flex-direction: column; gap: 14px; }
         .link-card {
-            display: flex; 
-            background: var(--card-bg); 
-            border-radius: 10px; 
-            overflow: hidden;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.03); 
-            min-height: 62px; 
-            transition: background 0.3s, border-color 0.3s;
-            position: relative;
+            display: flex; background: var(--card-bg); border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 74px; transition: background 0.3s, border-color 0.3s;
         }
 
         /* Copy Button (Kiri Penuh) */
         .copy-zone {
-            width: 42px; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            cursor: pointer; 
-            font-size: 16px; 
-            flex-shrink: 0; 
-            align-self: stretch; 
-            border: none; 
-            outline: none; 
-            transition: background 0.2s, color 0.2s;
+            width: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
+            font-size: 20px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
         }
         
         /* Konten Kanan */
-        .content-zone { 
-            flex: 1; 
-            min-width: 0;
-            padding: 8px 10px; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            overflow: hidden; 
-            cursor: pointer;
-        }
-        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; width: 100%; }
-        .card-title { 
-            font-weight: 700; 
-            font-size: 0.78em; 
-            white-space: nowrap; 
-            overflow: hidden; 
-            text-overflow: ellipsis; 
-            text-transform: uppercase; 
-            letter-spacing: 0.3px;
-        }
-        .card-subtitle { 
-            font-size: 0.68em; 
-            color: var(--text-gray); 
-            margin-top: 4px; 
-            display: flex; 
-            gap: 4px; 
-            align-items: center; 
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .content-zone { flex: 1; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
+        .card-title { font-weight: 700; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
+        .card-subtitle { font-size: 0.75em; color: var(--text-gray); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
         
-        .badge { padding: 2px 5px; border-radius: 4px; font-weight: 700; font-size: 0.85em; }
+        .badge { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
         .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
         .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 
-        /* Admin Buttons (Mode Compact untuk 2 Kolom) */
-        .admin-actions { 
-            display: none; 
-            gap: 4px; 
-            padding-right: 6px;
-            align-items: center; 
-            flex-shrink: 0;
-        }
+        /* Admin Buttons */
+        .admin-actions { display: none; gap: 8px; margin-left: 10px; align-items: center; }
         .btn-act { 
-            width: 24px; 
-            height: 24px; 
-            border-radius: 6px; 
-            border: 1px solid var(--border); 
-            cursor: pointer; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            font-size: 10px; 
-            background: var(--card-bg); 
-            color: var(--text-gray); 
-            transition: border-color 0.2s;
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); 
+            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 13px; 
+            background: var(--card-bg); color: var(--text-gray); transition: border-color 0.2s;
         }
         .btn-act:hover { border-color: var(--primary); color: var(--primary); }
         .btn-pin.active { background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: var(--warning); }
         .btn-del:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
 
-        /* FLOATING BUTTON */
+        /* FLOATING BUTTON (Warna Primary agar kontras di Dark Mode) */
         .fab {
-            position: fixed; bottom: 25px; right: 25px; width: 54px; height: 54px; background: var(--primary); color: white;
+            position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; background: var(--primary); color: white;
             border-radius: 50%; border: none; font-size: 20px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
             cursor: pointer; display: none; justify-content: center; align-items: center; transition: transform 0.2s; z-index: 99;
         }
@@ -220,7 +184,14 @@
                 projectId: "smsgembe",
                 storageBucket: "smsgembe.firebasestorage.app"
             },
-            ROOT_FOLDER: "", 
+            // ===============================================
+            // PENGATURAN FOLDER LAYER FIREBASE (AKHIRI DENGAN "/")
+            // ===============================================
+            LAYERS: {
+                A: { label: "Layer A", folder: "layer_a/" },
+                B: { label: "Layer B", folder: "layer_b/" }
+            },
+            
             JSON_URL: "./kota.json", 
             JAWA_PROVINCES: ["BANTEN", "DKI JAKARTA", "JAWA BARAT", "JAWA TENGAH", "DI YOGYAKARTA", "YOGYAKARTA", "JAWA TIMUR"],
             HP_PREFIX: ['0811','0812','0813','0821','0822','0852','0815','0816','0857','0858','0817','0818','0819','0859','0877','0878','0895','0896','0897','0898'],
@@ -257,6 +228,12 @@
 
     <nav class="navbar">
         <button class="nav-icon" id="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+        
+        <div class="layer-switcher">
+            <button class="layer-btn active" id="btn-layer-A" onclick="switchLayer('A')">Layer A</button>
+            <button class="layer-btn" id="btn-layer-B" onclick="switchLayer('B')">Layer B</button>
+        </div>
+
         <div class="nav-right">
             <button class="nav-icon" id="btn-login-trigger" onclick="openModal('modal-login')"><i class="fa-solid fa-user"></i></button>
             <button class="nav-icon" id="btn-logout-trigger" style="display:none; color: var(--danger);" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -308,6 +285,18 @@
         </div>
     </div>
 
+    <div id="modal-random-form" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Setup Link Acak</div>
+                <button class="nav-icon" onclick="closeModal('modal-random-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="form-group"><label>Judul Kartu</label><input type="text" id="random-name" class="form-input" style="text-transform: uppercase;"></div>
+            <div class="form-group"><label>Daftar Link (Pisahkan dengan Enter)</label><textarea id="random-url" class="form-input" style="resize: vertical; height: 150px; font-size: 0.8em;"></textarea></div>
+            <button class="btn-submit" onclick="saveRandomCard()">Simpan Sistem Acak</button>
+        </div>
+    </div>
+
     <div id="modal-alert" class="modal">
         <div class="modal-box" style="text-align: center; max-width: 320px;">
             <div id="alert-icon" class="alert-icon"></div>
@@ -339,13 +328,45 @@
         window.addEventListener('DOMContentLoaded', () => { setThemeIcon(savedTheme); });
 
         // ==========================================
-        // STATE & INITIALIZATION
+        // STATE & LAYER MANAGEMENT
         // ==========================================
+        let currentLayer = localStorage.getItem('activeLayer') || 'A';
+        if (!CONFIG.LAYERS[currentLayer]) currentLayer = 'A';
+
+        let activeShopeeRef = null;
         let dbShopee = {};
         let dbWilayah = [];
         let dbNames = [];
         let isAdmin = false;
         const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
+
+        function getActiveFolder() {
+            return CONFIG.LAYERS[currentLayer].folder;
+        }
+
+        function switchLayer(layerKey) {
+            if (!CONFIG.LAYERS[layerKey]) return;
+            currentLayer = layerKey;
+            localStorage.setItem('activeLayer', layerKey);
+
+            // Update status aktif tombol di navbar
+            document.querySelectorAll('.layer-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-layer-' + layerKey);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Lepas listener lama & pasang listener untuk folder layer baru
+            if (activeShopeeRef) {
+                activeShopeeRef.off();
+            }
+            dbShopee = {};
+            renderCards();
+
+            activeShopeeRef = db.ref(getActiveFolder() + 'linkshopee');
+            activeShopeeRef.on('value', snap => {
+                dbShopee = snap.val() || {};
+                renderCards();
+            });
+        }
 
         function toTitleCase(str) {
             if (!str) return "";
@@ -364,13 +385,12 @@
             renderCards(); 
         });
 
-        db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').on('value', snap => { 
-            dbShopee = snap.val() || {}; 
-            renderCards(); 
-        });
+        // Inisialisasi layer pertama kali saat halaman dimuat
+        switchLayer(currentLayer);
 
+        // Riwayat Nama (Bersama agar tidak dobel antar pemilik)
         const TWELVE_HOURS = 12 * 60 * 60 * 1000;
-        db.ref(CONFIG.ROOT_FOLDER + 'used_names').on('value', snap => {
+        db.ref('used_names').on('value', snap => {
             dbNames = [];
             const now = Date.now();
             let updates = {};
@@ -386,7 +406,7 @@
                         dbNames.push(data.name);
                     }
                 });
-                if(needsCleanup) db.ref(CONFIG.ROOT_FOLDER + 'used_names').update(updates);
+                if(needsCleanup) db.ref('used_names').update(updates);
             }
         });
 
@@ -479,7 +499,7 @@
                 } while(dbNames.includes(namaRaw) && loop < 50);
             }
             
-            db.ref(CONFIG.ROOT_FOLDER + 'used_names').push({ name: namaRaw, timestamp: Date.now() });
+            db.ref('used_names').push({ name: namaRaw, timestamp: Date.now() });
 
             const prx = CONFIG.HP_PREFIX[Math.floor(Math.random() * CONFIG.HP_PREFIX.length)];
             const hp = prx + Math.floor(Math.random() * 100000000).toString().padStart(8, '0');
@@ -527,12 +547,13 @@
         }
 
         // ==========================================
-        // RENDER UI KARTU (2 KOLOM)
+        // RENDER UI KARTU
         // ==========================================
         function renderCards() {
             const container = document.getElementById('cards-container');
             container.innerHTML = "";
 
+            const randomCard = dbShopee['ID_RANDOM_LOCKED'];
             let regs = Object.keys(dbShopee).filter(k => k !== 'ID_RANDOM_LOCKED').map(k => ({ key: k, ...dbShopee[k] }));
             
             regs.sort((a, b) => {
@@ -543,6 +564,37 @@
                 const timeB = Number(b.updatedAt || b.createdAt || 0);
                 return timeB - timeA;
             });
+
+            // KARTU ACAK
+            if (randomCard || isAdmin) {
+                const el = document.createElement('div');
+                const accent = 'var(--primary)'; 
+                el.className = 'link-card';
+                el.style.border = `2px solid ${accent}`;
+
+                if(randomCard) {
+                    const title = randomCard.title ? randomCard.title.toUpperCase() : "LINK ACAK";
+                    el.innerHTML = `
+                        <button class="copy-zone" style="background: ${accent}; color: white; border-right: 2px solid ${accent};" onclick="copyRandom(event, this)">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <div class="content-zone" onclick="openRandom()">
+                            <div class="text-info">
+                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:5px;"></i> ${title}</div>
+                                <div class="card-subtitle">Sistem Daftar Link Acak</div>
+                            </div>
+                        </div>
+                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                            <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
+                        </div>`;
+                } else {
+                    el.innerHTML = `
+                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700;" onclick="openModal('modal-random-form')">
+                            + SETUP KARTU LINK ACAK (${CONFIG.LAYERS[currentLayer].label.toUpperCase()})
+                        </div>`;
+                }
+                container.appendChild(el);
+            }
 
             // KARTU REGULER
             regs.forEach((d, index) => {
@@ -555,7 +607,7 @@
                 let badges = '';
                 if(d.status) badges += `<span class="badge badge-status">${d.status.toUpperCase()}</span>`;
                 if(d.price) badges += `<span class="badge badge-price">${d.price}</span>`;
-                if(!badges) badges = `<span style="font-size:9px; opacity:0;">.</span>`;
+                if(!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
 
                 el.innerHTML = `
                     <button class="copy-zone" style="background: ${d.pinnedAt ? 'var(--warning)' : accent}; color: white; border-right: 2px solid ${d.pinnedAt ? 'var(--warning)' : accent};" onclick="copyCardLink(event, '${d.url}', this)">
@@ -567,7 +619,7 @@
                             <div class="card-subtitle">${badges}</div>
                         </div>
                     </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
+                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
                         <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
                         <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
@@ -577,7 +629,7 @@
         }
 
         // ==========================================
-        // FUNGSI KLIK & CRUD ADMIN
+        // FUNGSI KLIK & CRUD ADMIN (SESUAI LAYER AKTIF)
         // ==========================================
         function copyCardLink(e, text, btn) {
             e.stopPropagation();
@@ -588,12 +640,35 @@
             });
         }
 
+        function copyRandom(e, btn) {
+            e.stopPropagation();
+            const data = dbShopee['ID_RANDOM_LOCKED'];
+            if(!data || !data.url) return;
+            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
+            if(links.length > 0) {
+                const acakLink = links[Math.floor(Math.random() * links.length)];
+                copyCardLink(e, acakLink, btn);
+            }
+        }
+
+        function openRandom() {
+            const data = dbShopee['ID_RANDOM_LOCKED'];
+            if(!data || !data.url) return customAlert("Info", "Belum ada link acak yang diatur.", "info");
+            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
+            if(links.length > 0) window.open(links[Math.floor(Math.random() * links.length)], '_blank');
+        }
+
         function openModal(id) {
             document.getElementById(id).classList.add('active');
             if(id === 'modal-form') { 
                 document.getElementById('form-key').value=''; 
                 document.querySelectorAll('#modal-form .form-input').forEach(i=>i.value=''); 
-                document.getElementById('form-title').innerText='Tambah Link'; 
+                document.getElementById('form-title').innerText='Tambah Link (' + CONFIG.LAYERS[currentLayer].label + ')'; 
+            }
+            if(id === 'modal-random-form') {
+                const data = dbShopee['ID_RANDOM_LOCKED'] || {};
+                document.getElementById('random-name').value = data.title || '';
+                document.getElementById('random-url').value = data.url || '';
             }
         }
         
@@ -613,9 +688,20 @@
             };
             if(!data.title || !data.url) return customAlert("Gagal", "Judul dan URL wajib diisi!", "danger");
             
-            if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
-            else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
+            const folder = getActiveFolder();
+            if(key) db.ref(folder + 'linkshopee/' + key).update(data);
+            else { data.createdAt = Date.now(); db.ref(folder + 'linkshopee').push(data); }
             closeModal('modal-form');
+        }
+
+        function saveRandomCard() {
+            const folder = getActiveFolder();
+            db.ref(folder + 'linkshopee/ID_RANDOM_LOCKED').set({
+                title: document.getElementById('random-name').value,
+                url: document.getElementById('random-url').value,
+                updatedAt: Date.now()
+            });
+            closeModal('modal-random-form');
         }
 
         function editCard(key) {
@@ -626,17 +712,19 @@
             document.getElementById('form-url').value = data.url || '';
             document.getElementById('form-price').value = data.price || '';
             document.getElementById('form-status').value = data.status || '';
-            document.getElementById('form-title').innerText = 'Edit Link';
+            document.getElementById('form-title').innerText = 'Edit Link (' + CONFIG.LAYERS[currentLayer].label + ')';
             document.getElementById('modal-form').classList.add('active');
         }
 
         function togglePin(key, isPinned) { 
-            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
+            const folder = getActiveFolder();
+            db.ref(folder + 'linkshopee/' + key).update({ pinnedAt: isPinned ? null : Date.now() }); 
         }
 
         async function deleteCard(key) { 
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
-            if(confirm) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).remove(); 
+            const folder = getActiveFolder();
+            if(confirm) db.ref(folder + 'linkshopee/' + key).remove(); 
         }
 
         // ==========================================

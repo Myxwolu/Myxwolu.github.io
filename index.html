@@ -41,75 +41,137 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
-        body { background: var(--bg); color: var(--text-dark); padding-top: 80px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
+        body { background: var(--bg); color: var(--text-dark); padding-top: 75px; padding-bottom: 100px; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
 
         /* NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 56px;
             background: var(--nav-bg); backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 100;
+            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 18px; z-index: 100;
             transition: background 0.3s, border-color 0.3s;
         }
         .nav-right { display: flex; gap: 15px; }
-        .nav-icon { background: none; border: none; font-size: 22px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
+        .nav-icon { background: none; border: none; font-size: 20px; color: var(--text-gray); cursor: pointer; transition: color 0.2s; }
         .nav-icon:hover { color: var(--primary); }
 
         /* CONTAINER */
-        .container { width: 100%; max-width: 500px; padding: 0 15px; }
+        .container { width: 100%; max-width: 540px; padding: 0 12px; }
 
         /* GENERATOR BAR (VERTIKAL) */
-        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
-        .generator-bar { display: flex; flex-direction: column; gap: 12px; }
+        .generator-card { background: var(--card-bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
+        .generator-bar { display: flex; flex-direction: column; gap: 10px; }
         
         .gen-input { 
-            width: 100%; height: 50px; border: 2px solid var(--border); border-radius: 10px; padding: 0 15px; 
-            font-size: 0.9em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
+            width: 100%; height: 46px; border: 2px solid var(--border); border-radius: 10px; padding: 0 14px; 
+            font-size: 0.88em; font-weight: 500; background: var(--input-bg); color: var(--text-dark); outline: none; transition: all 0.2s;
         }
         .gen-input:focus { border-color: var(--primary); }
         
         .gen-btn { 
-            width: 100%; height: 50px; background: var(--primary); color: white; border: none; border-radius: 10px;
-            font-size: 1.05em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
+            width: 100%; height: 46px; background: var(--primary); color: white; border: none; border-radius: 10px;
+            font-size: 1em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
         }
         .gen-btn:hover { background: var(--primary-hover); }
 
-        /* CARD LIST */
-        .card-list { display: flex; flex-direction: column; gap: 14px; }
+        /* CARD LIST - 2 BAGIAN (2 KOLOM SEJAJAR) */
+        .card-list { 
+            display: grid; 
+            grid-template-columns: repeat(2, minmax(0, 1fr)); 
+            gap: 10px; 
+        }
+
         .link-card {
-            display: flex; background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 74px; transition: background 0.3s, border-color 0.3s;
+            display: flex; 
+            background: var(--card-bg); 
+            border-radius: 10px; 
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03); 
+            min-height: 62px; 
+            transition: background 0.3s, border-color 0.3s;
+            position: relative;
         }
 
         /* Copy Button (Kiri Penuh) */
         .copy-zone {
-            width: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
-            font-size: 20px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
+            width: 42px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+            font-size: 16px; 
+            flex-shrink: 0; 
+            align-self: stretch; 
+            border: none; 
+            outline: none; 
+            transition: background 0.2s, color 0.2s;
         }
         
         /* Konten Kanan */
-        .content-zone { flex: 1; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
-        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
-        .card-title { font-weight: 700; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
-        .card-subtitle { font-size: 0.75em; color: var(--text-gray); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+        .content-zone { 
+            flex: 1; 
+            min-width: 0;
+            padding: 8px 10px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            overflow: hidden; 
+            cursor: pointer;
+        }
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; width: 100%; }
+        .card-title { 
+            font-weight: 700; 
+            font-size: 0.78em; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            text-transform: uppercase; 
+            letter-spacing: 0.3px;
+        }
+        .card-subtitle { 
+            font-size: 0.68em; 
+            color: var(--text-gray); 
+            margin-top: 4px; 
+            display: flex; 
+            gap: 4px; 
+            align-items: center; 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         
-        .badge { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
+        .badge { padding: 2px 5px; border-radius: 4px; font-weight: 700; font-size: 0.85em; }
         .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
         .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 
-        /* Admin Buttons */
-        .admin-actions { display: none; gap: 8px; margin-left: 10px; align-items: center; }
+        /* Admin Buttons (Mode Compact untuk 2 Kolom) */
+        .admin-actions { 
+            display: none; 
+            gap: 4px; 
+            padding-right: 6px;
+            align-items: center; 
+            flex-shrink: 0;
+        }
         .btn-act { 
-            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); 
-            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 13px; 
-            background: var(--card-bg); color: var(--text-gray); transition: border-color 0.2s;
+            width: 24px; 
+            height: 24px; 
+            border-radius: 6px; 
+            border: 1px solid var(--border); 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 10px; 
+            background: var(--card-bg); 
+            color: var(--text-gray); 
+            transition: border-color 0.2s;
         }
         .btn-act:hover { border-color: var(--primary); color: var(--primary); }
         .btn-pin.active { background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: var(--warning); }
         .btn-del:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
 
-        /* FLOATING BUTTON (Warna Primary agar kontras di Dark Mode) */
+        /* FLOATING BUTTON */
         .fab {
-            position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; background: var(--primary); color: white;
+            position: fixed; bottom: 25px; right: 25px; width: 54px; height: 54px; background: var(--primary); color: white;
             border-radius: 50%; border: none; font-size: 20px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
             cursor: pointer; display: none; justify-content: center; align-items: center; transition: transform 0.2s; z-index: 99;
         }
@@ -158,12 +220,7 @@
                 projectId: "smsgembe",
                 storageBucket: "smsgembe.firebasestorage.app"
             },
-            // ===============================================
-            // PENGATURAN FOLDER FIREBASE (AKHIRI DENGAN "/")
-            // Kosongkan "" jika tidak ingin pakai sub-folder
-            // ===============================================
             ROOT_FOLDER: "", 
-            
             JSON_URL: "./kota.json", 
             JAWA_PROVINCES: ["BANTEN", "DKI JAKARTA", "JAWA BARAT", "JAWA TENGAH", "DI YOGYAKARTA", "YOGYAKARTA", "JAWA TIMUR"],
             HP_PREFIX: ['0811','0812','0813','0821','0822','0852','0815','0816','0857','0858','0817','0818','0819','0859','0877','0878','0895','0896','0897','0898'],
@@ -288,7 +345,6 @@
         function setThemeIcon(theme) {
             const icon = document.getElementById('theme-toggle');
             icon.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun" style="color:#f59e0b;"></i>' : '<i class="fa-solid fa-moon"></i>';
-            // Hindari conflict warna bawaan nav-icon
             icon.style.color = theme === 'dark' ? '#f59e0b' : 'var(--text-gray)'; 
         }
 
@@ -321,13 +377,11 @@
             renderCards(); 
         });
 
-        // Menerapkan ROOT_FOLDER untuk Data Utama
         db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').on('value', snap => { 
             dbShopee = snap.val() || {}; 
             renderCards(); 
         });
 
-        // Menerapkan ROOT_FOLDER untuk Riwayat Nama
         const TWELVE_HOURS = 12 * 60 * 60 * 1000;
         db.ref(CONFIG.ROOT_FOLDER + 'used_names').on('value', snap => {
             dbNames = [];
@@ -438,7 +492,6 @@
                 } while(dbNames.includes(namaRaw) && loop < 50);
             }
             
-            // Simpan nama acak ke ROOT_FOLDER
             db.ref(CONFIG.ROOT_FOLDER + 'used_names').push({ name: namaRaw, timestamp: Date.now() });
 
             const prx = CONFIG.HP_PREFIX[Math.floor(Math.random() * CONFIG.HP_PREFIX.length)];
@@ -462,7 +515,6 @@
                 jalanRaw = dataW.jalan ? dataW.jalan : `Desa ${dataW.desa || dataW.kecamatan}`;
             }
 
-            // Tambahkan Patokan (Probabilitas 40%)
             let patokan = "";
             if (Math.random() < 0.4) {
                 patokan = ` (${CONFIG.PATOKAN[Math.floor(Math.random() * CONFIG.PATOKAN.length)]})`;
@@ -488,7 +540,7 @@
         }
 
         // ==========================================
-        // RENDER UI KARTU
+        // RENDER UI KARTU (2 KOLOM)
         // ==========================================
         function renderCards() {
             const container = document.getElementById('cards-container');
@@ -521,17 +573,17 @@
                         </button>
                         <div class="content-zone" onclick="openRandom()">
                             <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:5px;"></i> ${title}</div>
+                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:4px;"></i>${title}</div>
                                 <div class="card-subtitle">Sistem Daftar Link Acak</div>
                             </div>
                         </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                             <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
                         </div>`;
                 } else {
                     el.innerHTML = `
-                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700;" onclick="openModal('modal-random-form')">
-                            + SETUP KARTU LINK ACAK
+                        <div class="content-zone" style="justify-content:center; align-items:center; text-align:center; color:${accent}; font-weight:700; font-size:0.75em;" onclick="openModal('modal-random-form')">
+                            + SETUP LINK ACAK
                         </div>`;
                 }
                 container.appendChild(el);
@@ -548,7 +600,7 @@
                 let badges = '';
                 if(d.status) badges += `<span class="badge badge-status">${d.status.toUpperCase()}</span>`;
                 if(d.price) badges += `<span class="badge badge-price">${d.price}</span>`;
-                if(!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
+                if(!badges) badges = `<span style="font-size:9px; opacity:0;">.</span>`;
 
                 el.innerHTML = `
                     <button class="copy-zone" style="background: ${d.pinnedAt ? 'var(--warning)' : accent}; color: white; border-right: 2px solid ${d.pinnedAt ? 'var(--warning)' : accent};" onclick="copyCardLink(event, '${d.url}', this)">
@@ -560,7 +612,7 @@
                             <div class="card-subtitle">${badges}</div>
                         </div>
                     </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                         <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
                         <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
@@ -629,14 +681,12 @@
             };
             if(!data.title || !data.url) return customAlert("Gagal", "Judul dan URL wajib diisi!", "danger");
             
-            // Simpan ke ROOT_FOLDER
             if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
             else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
             closeModal('modal-form');
         }
 
         function saveRandomCard() {
-            // Simpan ke ROOT_FOLDER
             db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/ID_RANDOM_LOCKED').set({
                 title: document.getElementById('random-name').value,
                 url: document.getElementById('random-url').value,
@@ -658,13 +708,11 @@
         }
 
         function togglePin(key, isPinned) { 
-            // Update Pin di ROOT_FOLDER
             db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
         }
 
         async function deleteCard(key) { 
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
-            // Hapus dari ROOT_FOLDER
             if(confirm) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).remove(); 
         }
 

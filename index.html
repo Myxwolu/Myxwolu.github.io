@@ -308,18 +308,6 @@
         </div>
     </div>
 
-    <div id="modal-random-form" class="modal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <div class="modal-title">Setup Link Acak</div>
-                <button class="nav-icon" onclick="closeModal('modal-random-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="form-group"><label>Judul Kartu</label><input type="text" id="random-name" class="form-input" style="text-transform: uppercase;"></div>
-            <div class="form-group"><label>Daftar Link (Pisahkan dengan Enter)</label><textarea id="random-url" class="form-input" style="resize: vertical; height: 150px; font-size: 0.8em;"></textarea></div>
-            <button class="btn-submit" onclick="saveRandomCard()">Simpan Sistem Acak</button>
-        </div>
-    </div>
-
     <div id="modal-alert" class="modal">
         <div class="modal-box" style="text-align: center; max-width: 320px;">
             <div id="alert-icon" class="alert-icon"></div>
@@ -358,7 +346,6 @@
         let dbNames = [];
         let isAdmin = false;
         const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
-        const todayWIB = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'});
 
         function toTitleCase(str) {
             if (!str) return "";
@@ -546,7 +533,6 @@
             const container = document.getElementById('cards-container');
             container.innerHTML = "";
 
-            const randomCard = dbShopee['ID_RANDOM_LOCKED'];
             let regs = Object.keys(dbShopee).filter(k => k !== 'ID_RANDOM_LOCKED').map(k => ({ key: k, ...dbShopee[k] }));
             
             regs.sort((a, b) => {
@@ -557,37 +543,6 @@
                 const timeB = Number(b.updatedAt || b.createdAt || 0);
                 return timeB - timeA;
             });
-
-            // KARTU ACAK
-            if (randomCard || isAdmin) {
-                const el = document.createElement('div');
-                const accent = 'var(--primary)'; 
-                el.className = 'link-card';
-                el.style.border = `2px solid ${accent}`;
-
-                if(randomCard) {
-                    const title = randomCard.title ? randomCard.title.toUpperCase() : "LINK ACAK";
-                    el.innerHTML = `
-                        <button class="copy-zone" style="background: ${accent}; color: white; border-right: 2px solid ${accent};" onclick="copyRandom(event, this)">
-                            <i class="fa-regular fa-copy"></i>
-                        </button>
-                        <div class="content-zone" onclick="openRandom()">
-                            <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:4px;"></i>${title}</div>
-                                <div class="card-subtitle">Sistem Daftar Link Acak</div>
-                            </div>
-                        </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
-                            <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
-                        </div>`;
-                } else {
-                    el.innerHTML = `
-                        <div class="content-zone" style="justify-content:center; align-items:center; text-align:center; color:${accent}; font-weight:700; font-size:0.75em;" onclick="openModal('modal-random-form')">
-                            + SETUP LINK ACAK
-                        </div>`;
-                }
-                container.appendChild(el);
-            }
 
             // KARTU REGULER
             regs.forEach((d, index) => {
@@ -633,35 +588,12 @@
             });
         }
 
-        function copyRandom(e, btn) {
-            e.stopPropagation();
-            const data = dbShopee['ID_RANDOM_LOCKED'];
-            if(!data || !data.url) return;
-            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
-            if(links.length > 0) {
-                const acakLink = links[Math.floor(Math.random() * links.length)];
-                copyCardLink(e, acakLink, btn);
-            }
-        }
-
-        function openRandom() {
-            const data = dbShopee['ID_RANDOM_LOCKED'];
-            if(!data || !data.url) return customAlert("Info", "Belum ada link acak yang diatur.", "info");
-            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
-            if(links.length > 0) window.open(links[Math.floor(Math.random() * links.length)], '_blank');
-        }
-
         function openModal(id) {
             document.getElementById(id).classList.add('active');
             if(id === 'modal-form') { 
                 document.getElementById('form-key').value=''; 
                 document.querySelectorAll('#modal-form .form-input').forEach(i=>i.value=''); 
                 document.getElementById('form-title').innerText='Tambah Link'; 
-            }
-            if(id === 'modal-random-form') {
-                const data = dbShopee['ID_RANDOM_LOCKED'] || {};
-                document.getElementById('random-name').value = data.title || '';
-                document.getElementById('random-url').value = data.url || '';
             }
         }
         
@@ -684,15 +616,6 @@
             if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
             else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
             closeModal('modal-form');
-        }
-
-        function saveRandomCard() {
-            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/ID_RANDOM_LOCKED').set({
-                title: document.getElementById('random-name').value,
-                url: document.getElementById('random-url').value,
-                updatedAt: Date.now()
-            });
-            closeModal('modal-random-form');
         }
 
         function editCard(key) {
